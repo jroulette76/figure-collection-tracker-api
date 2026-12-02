@@ -1,5 +1,10 @@
 import { Figure } from "../models/Figure";
-import { createFigure, getAllFigures, getFigureById } from "../repositories/figureRepository";
+import { 
+    createFigure, 
+    getAllFigures,
+    getFigureById,
+    updateFigure,
+ } from "../repositories/figureRepository";
 
 export const createFigureService = async (
     figure: Figure
@@ -15,4 +20,11 @@ export const getFigureByIdService = async (
     id: string
 ): Promise<Figure | null> => {
     return await getFigureById(id);
+};
+
+export const updateFigureService = async (
+    id: string,
+    figure: Figure
+): Promise<void> => {
+    await updateFigure(id, figure);
 };

@@ -43,3 +43,13 @@ export const getFigureById = async (
         ...doc.data(),
     } as Figure;
 };
+
+export const updateFigure = async (
+    id: string,
+    figure: Figure
+): Promise<void> => {
+    await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .update(figure);
+};
