@@ -3,6 +3,7 @@ import {
     createCategory,
     getAllCategories,
     getCategoryById,
+    updateCategory,
 } from "../repositories/categoryRepository";
 
 export const createCategoryService = async (
@@ -19,4 +20,11 @@ export const getCategoryByIdService = async (
     id: string
 ): Promise<Category | null> => {
     return await getCategoryById(id);
+};
+
+export const updateCategoryService = async (
+    id: string,
+    category: Category
+): Promise<void> => {
+    await updateCategory(id, category);
 };

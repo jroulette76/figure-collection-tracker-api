@@ -43,3 +43,13 @@ export const getCategoryById = async (
         ...doc.data(),
     } as Category;
 };
+
+export const updateCategory = async (
+    id: string,
+    category: Category
+): Promise<void> => {
+    await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .update(category);
+};
