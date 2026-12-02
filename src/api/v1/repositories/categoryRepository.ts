@@ -1,0 +1,27 @@
+import { db } from "../../../config/firebaseConfig";
+import { Category } from "../models/Category";
+
+const COLLECTION_NAME = "categories";
+
+export const createCategory = async (
+    category: Category
+): Promise<string> => {
+    const docRef = await db.collection(COLLECTION_NAME).add(category);
+
+    return docRef.id;
+};
+
+export const getAllCategories = async (): Promise<Category[]> => {
+    const snapshot = await db.collection(COLLECTION_NAME).get();
+
+    const categories: Category[] = [];
+
+    snapshot.forEach((doc) => {
+        categories.push({
+            id: doc.id,
+            ...doc.data(),
+        } as Category);
+    });
+
+    return categories;
+};
