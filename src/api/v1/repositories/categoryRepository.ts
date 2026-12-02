@@ -25,3 +25,21 @@ export const getAllCategories = async (): Promise<Category[]> => {
 
     return categories;
 };
+
+export const getCategoryById = async (
+    id: string
+): Promise<Category | null> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    return {
+        id: doc.id,
+        ...doc.data(),
+    } as Category;
+};

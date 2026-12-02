@@ -5,7 +5,7 @@ import {
     getFigureByIdService,
     updateFigureService,
     deleteFigureService,
- } from "../services/figureService";
+} from "../services/figureService";
 
 export const createFigureController = async (
     req: Request,

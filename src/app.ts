@@ -1,11 +1,14 @@
 import express, { Request, Response } from "express";
 import figureRoutes from "./api/v1/routes/figureRoutes";
+import categoryRoutes from "./api/v1/routes/categoryRoutes";
 
 const app = express();
 
 app.use(express.json());
 
 app.use("/api/v1/figures", figureRoutes);
+
+app.use("/api/v1/categories", categoryRoutes);
 
 app.get("/api/v1/health", (_req: Request, res: Response) => {
     res.status(200).json({

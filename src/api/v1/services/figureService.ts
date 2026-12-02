@@ -5,7 +5,7 @@ import {
     getFigureById,
     updateFigure,
     deleteFigure,
- } from "../repositories/figureRepository";
+} from "../repositories/figureRepository";
 
 export const createFigureService = async (
     figure: Figure
