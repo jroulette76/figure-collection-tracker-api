@@ -4,6 +4,7 @@ import {
     getAllCategoriesController,
     getCategoryByIdController,
     updateCategoryController,
+    deleteCategoryController,
 } from "../controllers/categoryController";
 
 const router = Router();
@@ -15,5 +16,7 @@ router.get("/", getAllCategoriesController);
 router.get("/:id", getCategoryByIdController);
 
 router.put("/:id", updateCategoryController);
+
+router.delete("/:id", deleteCategoryController);
 
 export default router;

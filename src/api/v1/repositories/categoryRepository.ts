@@ -53,3 +53,12 @@ export const updateCategory = async (
         .doc(id)
         .update(category);
 };
+
+export const deleteCategory = async (
+    id: string
+): Promise<void> => {
+    await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .delete();
+};

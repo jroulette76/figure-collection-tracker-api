@@ -4,6 +4,7 @@ import {
     getAllCategoriesService,
     getCategoryByIdService,
     updateCategoryService,
+    deleteCategoryService,
 } from "../services/categoryService";
 
 export const createCategoryController = async (
@@ -83,6 +84,26 @@ export const updateCategoryController = async (
     } catch (error) {
         res.status(500).json({
             message: "Failed to update category",
+            error,
+        });
+    }
+};
+
+export const deleteCategoryController = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+        await deleteCategoryService(
+            req.params.id as string,
+        );
+
+        res.status(200).json({
+            message: "Category deleted successfully",
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to delete category",
             error,
         });
     }

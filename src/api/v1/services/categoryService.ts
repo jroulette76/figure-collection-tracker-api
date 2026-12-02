@@ -4,6 +4,7 @@ import {
     getAllCategories,
     getCategoryById,
     updateCategory,
+    deleteCategory,
 } from "../repositories/categoryRepository";
 
 export const createCategoryService = async (
@@ -27,4 +28,10 @@ export const updateCategoryService = async (
     category: Category
 ): Promise<void> => {
     await updateCategory(id, category);
+};
+
+export const deleteCategoryService = async (
+    id: string
+): Promise<void> => {
+    await deleteCategory(id);
 };
