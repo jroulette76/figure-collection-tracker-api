@@ -25,3 +25,21 @@ export const getAllFigures = async (): Promise<Figure[]> => {
 
     return figures;
 };
+
+export const getFigureById = async (
+    id: string
+): Promise<Figure | null> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    return {
+        id: doc.id,
+        ...doc.data(),
+    } as Figure;
+};

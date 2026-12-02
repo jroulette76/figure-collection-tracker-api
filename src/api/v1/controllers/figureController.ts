@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { createFigureService, getAllFiguresService } from "../services/figureService";
+import { createFigureService, getAllFiguresService, getFigureByIdService } from "../services/figureService";
 
 export const createFigureController = async (
     req: Request,
@@ -31,6 +31,32 @@ export const getAllFiguresController = async (
     } catch (error) {
         res.status(500).json({
             message: "Failed to retrieve figures",
+            error,
+        });
+    }
+};
+
+export const getFigureByIdController = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+        const figure = await getFigureByIdService(
+            req.params.id as string,
+        );
+
+        if (!figure) {
+            res.status(404).json({
+                message: "Figure not found",
+            });
+
+            return;
+        }
+
+        res.status(200).json(figure);
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve figure",
             error,
         });
     }
