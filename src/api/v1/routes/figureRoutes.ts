@@ -4,6 +4,7 @@ import {
     getAllFiguresController,
     getFigureByIdController,
     updateFigureController,
+    deleteFigureController,
  } from "../controllers/figureController";
 
 const router = Router();
@@ -15,6 +16,8 @@ router.get("/", getAllFiguresController);
 router.get("/:id", getFigureByIdController);
 
 router.put("/:id", updateFigureController);
+
+router.delete("/:id", deleteFigureController);
 
 
 export default router;

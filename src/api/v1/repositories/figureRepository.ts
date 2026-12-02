@@ -53,3 +53,12 @@ export const updateFigure = async (
         .doc(id)
         .update(figure);
 };
+
+export const deleteFigure = async (
+    id: string
+): Promise<void> => {
+    await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .delete();
+};

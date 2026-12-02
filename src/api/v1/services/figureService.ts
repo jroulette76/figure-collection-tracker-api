@@ -4,6 +4,7 @@ import {
     getAllFigures,
     getFigureById,
     updateFigure,
+    deleteFigure,
  } from "../repositories/figureRepository";
 
 export const createFigureService = async (
@@ -27,4 +28,10 @@ export const updateFigureService = async (
     figure: Figure
 ): Promise<void> => {
     await updateFigure(id, figure);
+};
+
+export const deleteFigureService = async (
+    id: string
+): Promise<void> => {
+    await deleteFigure(id);
 };

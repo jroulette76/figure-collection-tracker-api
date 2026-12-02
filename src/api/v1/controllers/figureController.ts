@@ -4,6 +4,7 @@ import {
     getAllFiguresService,
     getFigureByIdService,
     updateFigureService,
+    deleteFigureService,
  } from "../services/figureService";
 
 export const createFigureController = async (
@@ -83,6 +84,26 @@ export const updateFigureController = async (
     } catch (error) {
         res.status(500).json({
             message: "Failed to update figure",
+            error,
+        });
+    }
+};
+
+export const deleteFigureController = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+        await deleteFigureService(
+            req.params.id as string,
+        );
+
+        res.status(200).json({
+            message: "Figure deleted successfully",
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to delete figure",
             error,
         });
     }
