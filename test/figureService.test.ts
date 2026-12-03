@@ -1,13 +1,15 @@
-import { 
+import {
     createFigureService,
     getAllFiguresService,
     getFigureByIdService,
+    updateFigureService,
 } from "../src/api/v1/services/figureService";
 
-import { 
+import {
     createFigure,
     getAllFigures,
     getFigureById,
+    updateFigure,
 } from "../src/api/v1/repositories/figureRepository";
 
 jest.mock(
@@ -16,6 +18,7 @@ jest.mock(
         createFigure: jest.fn(),
         getAllFigures: jest.fn(),
         getFigureById: jest.fn(),
+        updateFigure: jest.fn(),
     }),
 );
 
@@ -92,5 +95,29 @@ describe("Figure Service", () => {
         expect(result)
             .toEqual(figure);
     });
-});
 
+    it("should update a figure", async () => {
+        const figure = {
+            name: "Updated Goku",
+            manufacturer: "Bandai",
+            productLine: "S.H.Figuarts",
+            franchise: "Dragon Ball Super",
+            releaseYear: 2025,
+            categoryId: "anime",
+        };
+
+        (updateFigure as jest.Mock)
+            .mockResolvedValueOnce(undefined);
+
+        await updateFigureService(
+            "1",
+            figure,
+        );
+
+        expect(updateFigure)
+            .toHaveBeenCalledWith(
+                "1",
+                figure,
+            );
+    });
+});
