@@ -3,6 +3,7 @@ import {
     getAllFiguresService,
     getFigureByIdService,
     updateFigureService,
+    deleteFigureService,
 } from "../src/api/v1/services/figureService";
 
 import {
@@ -10,6 +11,7 @@ import {
     getAllFigures,
     getFigureById,
     updateFigure,
+    deleteFigure,
 } from "../src/api/v1/repositories/figureRepository";
 
 jest.mock(
@@ -19,6 +21,7 @@ jest.mock(
         getAllFigures: jest.fn(),
         getFigureById: jest.fn(),
         updateFigure: jest.fn(),
+        deleteFigure: jest.fn(),
     }),
 );
 
@@ -119,5 +122,12 @@ describe("Figure Service", () => {
                 "1",
                 figure,
             );
+    });
+
+    it("should delete a figure", async () => {
+        (deleteFigure as jest.Mock)
+            .mockResolvedValueOnce(undefined);
+
+        await deleteFigureService("1");
     });
 });
