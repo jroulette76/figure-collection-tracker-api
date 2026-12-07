@@ -43,3 +43,13 @@ export const getCollectionById = async (
         ...doc.data(),
     } as Collection;
 };
+
+export const updateCollection = async (
+    id: string,
+    collection: Collection
+): Promise<void> => {
+    await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .update(collection);
+};

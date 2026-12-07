@@ -3,6 +3,7 @@ import {
     createCollection,
     getAllCollections,
     getCollectionById,
+    updateCollection,
 } from "../repositories/collectionRepository";
 
 export const createCollectionService = async (
@@ -19,4 +20,11 @@ export const getCollectionByIdService = async (
     id: string
 ): Promise<Collection | null> => {
     return await getCollectionById(id);
+};
+
+export const updateCollectionService = async (
+    id: string,
+    collection: Collection
+): Promise<void> => {
+    await updateCollection(id, collection);
 };

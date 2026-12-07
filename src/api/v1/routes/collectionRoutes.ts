@@ -3,6 +3,7 @@ import {
     createCollectionController,
     getAllCollectionsController,
     getCollectionByIdController,
+    updateCollectionController,
 } from "../controllers/collectionController";
 
 const router = Router();
@@ -12,5 +13,7 @@ router.post("/", createCollectionController);
 router.get("/", getAllCollectionsController);
 
 router.get("/:id", getCollectionByIdController);
+
+router.put("/:id", updateCollectionController);
 
 export default router;
