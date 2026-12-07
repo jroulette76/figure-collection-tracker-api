@@ -4,6 +4,7 @@ import {
     getAllCollections,
     getCollectionById,
     updateCollection,
+    deleteCollection,
 } from "../repositories/collectionRepository";
 
 export const createCollectionService = async (
@@ -27,4 +28,10 @@ export const updateCollectionService = async (
     collection: Collection
 ): Promise<void> => {
     await updateCollection(id, collection);
+};
+
+export const deleteCollectionService = async (
+    id: string
+): Promise<void> => {
+    await deleteCollection(id);
 };

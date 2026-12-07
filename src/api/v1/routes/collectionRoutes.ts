@@ -4,6 +4,7 @@ import {
     getAllCollectionsController,
     getCollectionByIdController,
     updateCollectionController,
+    deleteCollectionController,
 } from "../controllers/collectionController";
 
 const router = Router();
@@ -15,5 +16,7 @@ router.get("/", getAllCollectionsController);
 router.get("/:id", getCollectionByIdController);
 
 router.put("/:id", updateCollectionController);
+
+router.delete("/:id", deleteCollectionController);
 
 export default router;

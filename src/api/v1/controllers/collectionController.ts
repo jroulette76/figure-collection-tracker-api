@@ -4,6 +4,7 @@ import {
     getAllCollectionsService,
     getCollectionByIdService,
     updateCollectionService,
+    deleteCollectionService,
 } from "../services/collectionService";
 
 export const createCollectionController = async (
@@ -84,6 +85,26 @@ export const updateCollectionController = async (
     } catch (error) {
         res.status(500).json({
             message: "Failed to update collection",
+            error,
+        });
+    }
+};
+
+export const deleteCollectionController = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+    try {
+        await deleteCollectionService(
+            req.params.id as string,
+        );
+
+        res.status(200).json({
+            message: "Collection deleted successfully",
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to delete collection",
             error,
         });
     }
