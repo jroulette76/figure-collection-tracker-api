@@ -25,3 +25,21 @@ export const getAllCollections = async (): Promise<Collection[]> => {
 
     return collections;
 };
+
+export const getCollectionById = async (
+    id: string
+): Promise<Collection | null> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    return {
+        id: doc.id,
+        ...doc.data(),
+    } as Collection;
+};
