@@ -56,7 +56,7 @@ export const figureSchemas = {
 
             categoryId: Joi.string()
                 .optional(),
-        }),
+        }).min(1),
     },
 
     delete: {

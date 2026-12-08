@@ -15,7 +15,11 @@ router.get("/", figureController.getAllFiguresController);
 
 router.get("/:id", figureController.getFigureByIdController);
 
-router.put("/:id", figureController.updateFigureController);
+router.put(
+    "/:id",
+    validateRequest(figureSchemas.update),
+    figureController.updateFigureController,
+);
 
 router.delete("/:id", figureController.deleteFigureController);
 
