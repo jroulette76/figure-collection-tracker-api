@@ -1,11 +1,15 @@
 import { Router } from "express";
-// import { validateRequest } from "../middleware/validate";
-// import { figureSchemas } from "../validation/figureSchemas";
+import { validateRequest } from "../middleware/validate";
+import { figureSchemas } from "../validation/figureSchemas";
 import * as figureController from "../controllers/figureController";
 
 const router = Router();
 
-router.post("/", figureController.createFigureController);
+router.post(
+    "/",
+    validateRequest(figureSchemas.create),
+    figureController.createFigureController,
+);
 
 router.get("/", figureController.getAllFiguresController);
 
