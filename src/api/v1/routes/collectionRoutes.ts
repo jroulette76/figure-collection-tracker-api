@@ -1,22 +1,16 @@
 import { Router } from "express";
-import {
-    createCollectionController,
-    getAllCollectionsController,
-    getCollectionByIdController,
-    updateCollectionController,
-    deleteCollectionController,
-} from "../controllers/collectionController";
+import * as collectionController from "../controllers/collectionController";
 
 const router = Router();
 
-router.post("/", createCollectionController);
+router.post("/", collectionController.createCollectionController);
 
-router.get("/", getAllCollectionsController);
+router.get("/", collectionController.getAllCollectionsController);
 
-router.get("/:id", getCollectionByIdController);
+router.get("/:id", collectionController.getCollectionByIdController);
 
-router.put("/:id", updateCollectionController);
+router.put("/:id", collectionController.updateCollectionController);
 
-router.delete("/:id", deleteCollectionController);
+router.delete("/:id", collectionController.deleteCollectionController);
 
 export default router;

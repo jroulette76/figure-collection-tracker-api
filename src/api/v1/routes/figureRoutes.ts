@@ -1,23 +1,19 @@
 import { Router } from "express";
-import { 
-    createFigureController,
-    getAllFiguresController,
-    getFigureByIdController,
-    updateFigureController,
-    deleteFigureController,
- } from "../controllers/figureController";
+// import { validateRequest } from "../middleware/validate";
+// import { figureSchemas } from "../validation/figureSchemas";
+import * as figureController from "../controllers/figureController";
 
 const router = Router();
 
-router.post("/", createFigureController);
+router.post("/", figureController.createFigureController);
 
-router.get("/", getAllFiguresController);
+router.get("/", figureController.getAllFiguresController);
 
-router.get("/:id", getFigureByIdController);
+router.get("/:id", figureController.getFigureByIdController);
 
-router.put("/:id", updateFigureController);
+router.put("/:id", figureController.updateFigureController);
 
-router.delete("/:id", deleteFigureController);
+router.delete("/:id", figureController.deleteFigureController);
 
 
 export default router;

@@ -1,37 +1,31 @@
 import { Category } from "../models/Category";
-import {
-    createCategory,
-    getAllCategories,
-    getCategoryById,
-    updateCategory,
-    deleteCategory,
-} from "../repositories/categoryRepository";
+import * as categoryRepository from "../repositories/categoryRepository";
 
 export const createCategoryService = async (
     category: Category
 ): Promise<string> => {
-    return await createCategory(category);
+    return await categoryRepository.createCategory(category);
 };
 
 export const getAllCategoriesService = async (): Promise<Category[]> => {
-    return await getAllCategories();
+    return await categoryRepository.getAllCategories();
 };
 
 export const getCategoryByIdService = async (
     id: string
 ): Promise<Category | null> => {
-    return await getCategoryById(id);
+    return await categoryRepository.getCategoryById(id);
 };
 
 export const updateCategoryService = async (
     id: string,
     category: Category
 ): Promise<void> => {
-    await updateCategory(id, category);
+    await categoryRepository.updateCategory(id, category);
 };
 
 export const deleteCategoryService = async (
     id: string
 ): Promise<void> => {
-    await deleteCategory(id);
+    await categoryRepository.deleteCategory(id);
 };

@@ -1,22 +1,16 @@
 import { Router } from "express";
-import {
-    createCategoryController,
-    getAllCategoriesController,
-    getCategoryByIdController,
-    updateCategoryController,
-    deleteCategoryController,
-} from "../controllers/categoryController";
+import * as categoryController from "../controllers/categoryController";
 
 const router = Router();
 
-router.post("/", createCategoryController);
+router.post("/", categoryController.createCategoryController);
 
-router.get("/", getAllCategoriesController);
+router.get("/", categoryController.getAllCategoriesController);
 
-router.get("/:id", getCategoryByIdController);
+router.get("/:id", categoryController.getCategoryByIdController);
 
-router.put("/:id", updateCategoryController);
+router.put("/:id", categoryController.updateCategoryController);
 
-router.delete("/:id", deleteCategoryController);
+router.delete("/:id", categoryController.deleteCategoryController);
 
 export default router;

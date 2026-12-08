@@ -1,18 +1,12 @@
 import { Request, Response } from "express";
-import {
-    createCollectionService,
-    getAllCollectionsService,
-    getCollectionByIdService,
-    updateCollectionService,
-    deleteCollectionService,
-} from "../services/collectionService";
+import * as collectionService from "../services/collectionService";
 
 export const createCollectionController = async (
     req: Request,
     res: Response
 ): Promise<void> => {
     try {
-        const collectionId = await createCollectionService(req.body);
+        const collectionId = await collectionService.createCollectionService(req.body);
 
         res.status(201).json({
             message: "Collection created successfully",
@@ -31,7 +25,7 @@ export const getAllCollectionsController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const collections = await getAllCollectionsService();
+        const collections = await collectionService.getAllCollectionsService();
 
         res.status(200).json(collections);
     } catch (error) {
@@ -48,7 +42,7 @@ export const getCollectionByIdController = async (
 ): Promise<void> => {
     try {
         const collection =
-            await getCollectionByIdService(
+            await collectionService.getCollectionByIdService(
                 req.params.id as string,
             );
 
@@ -74,7 +68,7 @@ export const updateCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await updateCollectionService(
+        await collectionService.updateCollectionService(
             req.params.id as string,
             req.body,
         );
@@ -95,7 +89,7 @@ export const deleteCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await deleteCollectionService(
+        await collectionService.deleteCollectionService(
             req.params.id as string,
         );
 

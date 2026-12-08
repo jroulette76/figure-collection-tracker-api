@@ -1,18 +1,12 @@
 import { Request, Response } from "express";
-import { 
-    createFigureService,
-    getAllFiguresService,
-    getFigureByIdService,
-    updateFigureService,
-    deleteFigureService,
-} from "../services/figureService";
+import * as figureService from "../services/figureService";
 
 export const createFigureController = async (
     req: Request,
     res: Response
 ): Promise<void> => {
     try {
-        const figureId = await createFigureService(req.body);
+        const figureId = await figureService.createFigureService(req.body);
 
         res.status(201).json({
             message: "Figure created successfully",
@@ -31,7 +25,7 @@ export const getAllFiguresController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const figures = await getAllFiguresService();
+        const figures = await figureService.getAllFiguresService();
 
         res.status(200).json(figures);
     } catch (error) {
@@ -47,7 +41,7 @@ export const getFigureByIdController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const figure = await getFigureByIdService(
+        const figure = await figureService.getFigureByIdService(
             req.params.id as string,
         );
 
@@ -73,7 +67,7 @@ export const updateFigureController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await updateFigureService(
+        await figureService.updateFigureService(
             req.params.id as string,
             req.body,
         );
@@ -94,7 +88,7 @@ export const deleteFigureController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await deleteFigureService(
+        await figureService.deleteFigureService(
             req.params.id as string,
         );
 

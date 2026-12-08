@@ -1,18 +1,12 @@
 import { Request, Response } from "express";
-import {
-    createCategoryService,
-    getAllCategoriesService,
-    getCategoryByIdService,
-    updateCategoryService,
-    deleteCategoryService,
-} from "../services/categoryService";
+import * as categoryService from "../services/categoryService";
 
 export const createCategoryController = async (
     req: Request,
     res: Response
 ): Promise<void> => {
     try {
-        const categoryId = await createCategoryService(req.body);
+        const categoryId = await categoryService.createCategoryService(req.body);
 
         res.status(201).json({
             message: "Category created successfully",
@@ -31,7 +25,7 @@ export const getAllCategoriesController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const categories = await getAllCategoriesService();
+        const categories = await categoryService.getAllCategoriesService();
 
         res.status(200).json(categories);
     } catch (error) {
@@ -47,7 +41,7 @@ export const getCategoryByIdController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const category = await getCategoryByIdService(
+        const category = await categoryService.getCategoryByIdService(
             req.params.id as string,
         );
 
@@ -73,7 +67,7 @@ export const updateCategoryController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await updateCategoryService(
+        await categoryService.updateCategoryService(
             req.params.id as string,
             req.body,
         );
@@ -94,7 +88,7 @@ export const deleteCategoryController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await deleteCategoryService(
+        await categoryService.deleteCategoryService(
             req.params.id as string,
         );
 

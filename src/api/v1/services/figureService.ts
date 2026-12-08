@@ -1,37 +1,31 @@
 import { Figure } from "../models/Figure";
-import { 
-    createFigure, 
-    getAllFigures,
-    getFigureById,
-    updateFigure,
-    deleteFigure,
-} from "../repositories/figureRepository";
+import * as figureRepository from "../repositories/figureRepository";
 
 export const createFigureService = async (
     figure: Figure
 ): Promise<string> => {
-    return await createFigure(figure);
+    return await figureRepository.createFigure(figure);
 };
 
 export const getAllFiguresService = async (): Promise<Figure[]> => {
-    return await getAllFigures();
+    return await figureRepository.getAllFigures();
 };
 
 export const getFigureByIdService = async (
     id: string
 ): Promise<Figure | null> => {
-    return await getFigureById(id);
+    return await figureRepository.getFigureById(id);
 };
 
 export const updateFigureService = async (
     id: string,
     figure: Figure
 ): Promise<void> => {
-    await updateFigure(id, figure);
+    await figureRepository.updateFigure(id, figure);
 };
 
 export const deleteFigureService = async (
     id: string
 ): Promise<void> => {
-    await deleteFigure(id);
+    await figureRepository.deleteFigure(id);
 };
