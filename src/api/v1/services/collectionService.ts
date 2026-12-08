@@ -26,6 +26,6 @@ export const updateCollectionService = async (
 
 export const deleteCollectionService = async (
     id: string
-): Promise<void> => {
-    await collectionRepository.deleteCollection(id);
+): Promise<boolean> => {
+    return await collectionRepository.deleteCollection(id);
 };

@@ -26,6 +26,6 @@ export const updateFigureService = async (
 
 export const deleteFigureService = async (
     id: string
-): Promise<void> => {
-    await figureRepository.deleteFigure(id);
+): Promise<boolean> => {
+     return await figureRepository.deleteFigure(id);
 };

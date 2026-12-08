@@ -88,9 +88,16 @@ export const deleteFigureController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await figureService.deleteFigureService(
-            req.params.id as string,
-        );
+        const deleted =
+            await figureService.deleteFigureService(
+                req.params.id as string,
+            );
+        if (!deleted) {
+            res.status(404).json({
+                message: "Figure not found",
+            });
+            return;
+        }
 
         res.status(200).json({
             message: "Figure deleted successfully",

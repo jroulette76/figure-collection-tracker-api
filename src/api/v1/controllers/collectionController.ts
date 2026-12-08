@@ -89,10 +89,16 @@ export const deleteCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await collectionService.deleteCollectionService(
-            req.params.id as string,
-        );
-
+        const deleted =
+            await collectionService.deleteCollectionService(
+                req.params.id as string,
+            );
+        if (!deleted) {
+            res.status(404).json({
+                message: "Collection not found",
+            });
+            return;
+        }
         res.status(200).json({
             message: "Collection deleted successfully",
         });

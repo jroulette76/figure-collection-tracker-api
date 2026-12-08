@@ -56,9 +56,21 @@ export const updateFigure = async (
 
 export const deleteFigure = async (
     id: string
-): Promise<void> => {
+): Promise<boolean> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return false;
+    }
+
     await db
         .collection(COLLECTION_NAME)
         .doc(id)
         .delete();
+
+    return true;
+
 };

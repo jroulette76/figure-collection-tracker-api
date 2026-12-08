@@ -26,6 +26,6 @@ export const updateCategoryService = async (
 
 export const deleteCategoryService = async (
     id: string
-): Promise<void> => {
-    await categoryRepository.deleteCategory(id);
+): Promise<boolean> => {
+    return await categoryRepository.deleteCategory(id);
 };

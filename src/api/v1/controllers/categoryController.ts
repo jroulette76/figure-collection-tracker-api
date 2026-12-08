@@ -88,10 +88,16 @@ export const deleteCategoryController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await categoryService.deleteCategoryService(
-            req.params.id as string,
-        );
-
+        const deleted =
+            await categoryService.deleteCategoryService(
+                req.params.id as string,
+            );
+        if (!deleted) {
+            res.status(404).json({
+                message: "Category not found",
+            });
+            return;
+        }
         res.status(200).json({
             message: "Category deleted successfully",
         });
