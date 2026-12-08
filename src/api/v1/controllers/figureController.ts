@@ -67,11 +67,21 @@ export const updateFigureController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await figureService.updateFigureService(
-            req.params.id as string,
-            req.body,
-        );
+        const updated =
+            await figureService.updateFigureService(
+                req.params.id as string,
+                req.body,
+            );
 
+        if (!updated) {
+
+            res.status(404).json({
+                message: "Figure not found",
+            });
+
+            return;
+        }
+        
         res.status(200).json({
             message: "Figure updated successfully",
         });

@@ -20,8 +20,8 @@ export const getFigureByIdService = async (
 export const updateFigureService = async (
     id: string,
     figure: Figure
-): Promise<void> => {
-    await figureRepository.updateFigure(id, figure);
+): Promise<boolean> => {
+    return await figureRepository.updateFigure(id, figure);
 };
 
 export const deleteFigureService = async (

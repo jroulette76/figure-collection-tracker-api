@@ -20,8 +20,8 @@ export const getCategoryByIdService = async (
 export const updateCategoryService = async (
     id: string,
     category: Category
-): Promise<void> => {
-    await categoryRepository.updateCategory(id, category);
+): Promise<boolean> => {
+    return await categoryRepository.updateCategory(id, category);
 };
 
 export const deleteCategoryService = async (

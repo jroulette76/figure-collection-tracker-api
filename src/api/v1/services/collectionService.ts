@@ -20,8 +20,8 @@ export const getCollectionByIdService = async (
 export const updateCollectionService = async (
     id: string,
     collection: Collection
-): Promise<void> => {
-    await collectionRepository.updateCollection(id, collection);
+): Promise<boolean> => {
+    return await collectionRepository.updateCollection(id, collection);
 };
 
 export const deleteCollectionService = async (

@@ -67,11 +67,17 @@ export const updateCategoryController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await categoryService.updateCategoryService(
-            req.params.id as string,
-            req.body,
-        );
-
+        const updated =
+            await categoryService.updateCategoryService(
+                req.params.id as string,
+                req.body,
+            );
+        if (!updated) {
+            res.status(404).json({
+                message: "Category not found",
+            });
+            return;
+        }
         res.status(200).json({
             message: "Category updated successfully",
         });

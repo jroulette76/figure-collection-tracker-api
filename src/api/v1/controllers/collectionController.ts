@@ -68,11 +68,17 @@ export const updateCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
-        await collectionService.updateCollectionService(
-            req.params.id as string,
-            req.body,
-        );
-
+        const updated =
+            await collectionService.updateCollectionService(
+                req.params.id as string,
+                req.body,
+            );
+        if (!updated) {
+            res.status(404).json({
+                message: "Collection not found",
+            });
+            return;
+        }
         res.status(200).json({
             message: "Collection updated successfully",
         });

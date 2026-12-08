@@ -47,11 +47,22 @@ export const getCollectionById = async (
 export const updateCollection = async (
     id: string,
     collection: Collection
-): Promise<void> => {
+): Promise<boolean> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return false;
+    }
+
     await db
         .collection(COLLECTION_NAME)
         .doc(id)
         .update(collection);
+
+    return true;
 };
 
 export const deleteCollection = async (

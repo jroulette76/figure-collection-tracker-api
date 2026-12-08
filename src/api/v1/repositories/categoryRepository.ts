@@ -47,11 +47,22 @@ export const getCategoryById = async (
 export const updateCategory = async (
     id: string,
     category: Category
-): Promise<void> => {
+): Promise<boolean> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return false;
+    }
+
     await db
         .collection(COLLECTION_NAME)
         .doc(id)
         .update(category);
+
+    return true;
 };
 
 export const deleteCategory = async (
@@ -61,6 +72,7 @@ export const deleteCategory = async (
         .collection(COLLECTION_NAME)
         .doc(id)
         .get();
+        
     if (!doc.exists) {
         return false;
     }
@@ -68,5 +80,6 @@ export const deleteCategory = async (
         .collection(COLLECTION_NAME)
         .doc(id)
         .delete();
+
     return true;
 };

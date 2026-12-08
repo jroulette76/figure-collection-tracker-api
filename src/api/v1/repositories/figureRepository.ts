@@ -47,11 +47,23 @@ export const getFigureById = async (
 export const updateFigure = async (
     id: string,
     figure: Figure
-): Promise<void> => {
+): Promise<boolean> => {
+    const doc = await db
+        .collection(COLLECTION_NAME)
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+        return false;
+    }
+
     await db
         .collection(COLLECTION_NAME)
         .doc(id)
         .update(figure);
+
+    return true;
+
 };
 
 export const deleteFigure = async (
