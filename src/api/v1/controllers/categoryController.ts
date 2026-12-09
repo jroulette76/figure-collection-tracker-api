@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as categoryService from "../services/categoryService";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 export const createCategoryController = async (
     req: Request,
@@ -8,12 +9,12 @@ export const createCategoryController = async (
     try {
         const categoryId = await categoryService.createCategoryService(req.body);
 
-        res.status(201).json({
+        res.status(HTTP_STATUS.CREATED).json({
             message: "Category created successfully",
             categoryId,
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to create category",
             error,
         });
@@ -27,9 +28,9 @@ export const getAllCategoriesController = async (
     try {
         const categories = await categoryService.getAllCategoriesService();
 
-        res.status(200).json(categories);
+        res.status(HTTP_STATUS.OK).json(categories);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve categories",
             error,
         });
@@ -46,16 +47,16 @@ export const getCategoryByIdController = async (
         );
 
         if (!category) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Category not found",
             });
 
             return;
         }
 
-        res.status(200).json(category);
+        res.status(HTTP_STATUS.OK).json(category);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve category",
             error,
         });
@@ -73,16 +74,16 @@ export const updateCategoryController = async (
                 req.body,
             );
         if (!updated) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Category not found",
             });
             return;
         }
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Category updated successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to update category",
             error,
         });
@@ -99,16 +100,16 @@ export const deleteCategoryController = async (
                 req.params.id as string,
             );
         if (!deleted) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Category not found",
             });
             return;
         }
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Category deleted successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to delete category",
             error,
         });

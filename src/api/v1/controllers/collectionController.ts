@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as collectionService from "../services/collectionService";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 export const createCollectionController = async (
     req: Request,
@@ -8,12 +9,12 @@ export const createCollectionController = async (
     try {
         const collectionId = await collectionService.createCollectionService(req.body);
 
-        res.status(201).json({
+        res.status(HTTP_STATUS.CREATED).json({
             message: "Collection created successfully",
             collectionId,
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to create collection",
             error,
         });
@@ -27,9 +28,9 @@ export const getAllCollectionsController = async (
     try {
         const collections = await collectionService.getAllCollectionsService();
 
-        res.status(200).json(collections);
+        res.status(HTTP_STATUS.OK).json(collections);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve collections",
             error,
         });
@@ -47,16 +48,16 @@ export const getCollectionByIdController = async (
             );
 
         if (!collection) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Collection not found",
             });
 
             return;
         }
 
-        res.status(200).json(collection);
+        res.status(HTTP_STATUS.OK).json(collection);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve collection",
             error,
         });
@@ -74,16 +75,16 @@ export const updateCollectionController = async (
                 req.body,
             );
         if (!updated) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Collection not found",
             });
             return;
         }
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Collection updated successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to update collection",
             error,
         });
@@ -100,16 +101,16 @@ export const deleteCollectionController = async (
                 req.params.id as string,
             );
         if (!deleted) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Collection not found",
             });
             return;
         }
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Collection deleted successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to delete collection",
             error,
         });

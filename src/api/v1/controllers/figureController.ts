@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as figureService from "../services/figureService";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 export const createFigureController = async (
     req: Request,
@@ -8,12 +9,12 @@ export const createFigureController = async (
     try {
         const figureId = await figureService.createFigureService(req.body);
 
-        res.status(201).json({
+        res.status(HTTP_STATUS.CREATED).json({
             message: "Figure created successfully",
             figureId,
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to create figure",
             error,
         });
@@ -27,9 +28,9 @@ export const getAllFiguresController = async (
     try {
         const figures = await figureService.getAllFiguresService();
 
-        res.status(200).json(figures);
+        res.status(HTTP_STATUS.OK).json(figures);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve figures",
             error,
         });
@@ -46,16 +47,16 @@ export const getFigureByIdController = async (
         );
 
         if (!figure) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Figure not found",
             });
 
             return;
         }
 
-        res.status(200).json(figure);
+        res.status(HTTP_STATUS.OK).json(figure);
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to retrieve figure",
             error,
         });
@@ -75,18 +76,18 @@ export const updateFigureController = async (
 
         if (!updated) {
 
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Figure not found",
             });
 
             return;
         }
         
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Figure updated successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to update figure",
             error,
         });
@@ -103,17 +104,17 @@ export const deleteFigureController = async (
                 req.params.id as string,
             );
         if (!deleted) {
-            res.status(404).json({
+            res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Figure not found",
             });
             return;
         }
 
-        res.status(200).json({
+        res.status(HTTP_STATUS.OK).json({
             message: "Figure deleted successfully",
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: "Failed to delete figure",
             error,
         });
