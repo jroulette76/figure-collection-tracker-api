@@ -114,4 +114,18 @@ describe("Collection Service", () => {
         expect(result)
             .toBe(true);
     });
+
+    it("should delete a collection", async () => {
+        (collectionRepository.deleteCollection as jest.Mock)
+            .mockResolvedValueOnce(true);
+
+        const result =
+            await collectionService.deleteCollectionService("1");
+
+        expect(collectionRepository.deleteCollection)
+            .toHaveBeenCalledWith("1");
+
+        expect(result)
+            .toBe(true);
+    });
 });
