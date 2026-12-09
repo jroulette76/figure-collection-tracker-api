@@ -1,18 +1,5 @@
-import {
-    createFigureService,
-    getAllFiguresService,
-    getFigureByIdService,
-    updateFigureService,
-    deleteFigureService,
-} from "../src/api/v1/services/figureService";
-
-import {
-    createFigure,
-    getAllFigures,
-    getFigureById,
-    updateFigure,
-    deleteFigure,
-} from "../src/api/v1/repositories/figureRepository";
+import * as figureService from "../src/api/v1/services/figureService";
+import * as figureRepository from "../src/api/v1/repositories/figureRepository";
 
 jest.mock(
     "../src/api/v1/repositories/figureRepository",
@@ -27,7 +14,7 @@ jest.mock(
 
 describe("Figure Service", () => {
     it("should create a figure", async () => {
-        (createFigure as jest.Mock)
+        (figureRepository.createFigure as jest.Mock)
             .mockResolvedValueOnce("figure123");
 
         const figure = {
@@ -40,9 +27,9 @@ describe("Figure Service", () => {
         };
 
         const result =
-            await createFigureService(figure);
+            await figureService.createFigureService(figure);
 
-        expect(createFigure)
+        expect(figureRepository.createFigure)
             .toHaveBeenCalledWith(figure);
 
         expect(result)
@@ -62,13 +49,13 @@ describe("Figure Service", () => {
             },
         ];
 
-        (getAllFigures as jest.Mock)
+        (figureRepository.getAllFigures as jest.Mock)
             .mockResolvedValueOnce(figures);
 
         const result =
-            await getAllFiguresService();
+            await figureService.getAllFiguresService();
 
-        expect(getAllFigures)
+        expect(figureRepository.getAllFigures)
             .toHaveBeenCalled();
 
         expect(result)
@@ -86,13 +73,13 @@ describe("Figure Service", () => {
             categoryId: "anime",
         };
 
-        (getFigureById as jest.Mock)
+        (figureRepository.getFigureById as jest.Mock)
             .mockResolvedValueOnce(figure);
 
         const result =
-            await getFigureByIdService("1");
+            await figureService.getFigureByIdService("1");
 
-        expect(getFigureById)
+        expect(figureRepository.getFigureById)
             .toHaveBeenCalledWith("1");
 
         expect(result)
@@ -109,25 +96,36 @@ describe("Figure Service", () => {
             categoryId: "anime",
         };
 
-        (updateFigure as jest.Mock)
-            .mockResolvedValueOnce(undefined);
+        (figureRepository.updateFigure as jest.Mock)
+            .mockResolvedValueOnce(true);
 
-        await updateFigureService(
-            "1",
-            figure,
-        );
+        const result =
+            await figureService.updateFigureService(
+                "1",
+                figure,
+            );
 
-        expect(updateFigure)
+        expect(figureRepository.updateFigure)
             .toHaveBeenCalledWith(
                 "1",
                 figure,
             );
+
+        expect(result)
+            .toBe(true);
     });
 
     it("should delete a figure", async () => {
-        (deleteFigure as jest.Mock)
-            .mockResolvedValueOnce(undefined);
+        (figureRepository.deleteFigure as jest.Mock)
+            .mockResolvedValueOnce(true);
 
-        await deleteFigureService("1");
+        const result =
+            await figureService.deleteFigureService("1");
+
+        expect(figureRepository.deleteFigure)
+            .toHaveBeenCalledWith("1");
+
+        expect(result)
+            .toBe(true);
     });
 });
