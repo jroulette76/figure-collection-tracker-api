@@ -35,4 +35,30 @@ describe("Collection Service", () => {
         expect(result)
             .toBe("collection123");
     });
+
+    it("should get all collections", async () => {
+        const collections = [
+            {
+                id: "1",
+                userId: "user123",
+                figureId: "figure123",
+                purchasePrice: 99.99,
+                purchaseDate: "2026-11-27",
+                condition: "Like New",
+                status: "Owned",
+            },
+        ];
+
+        (collectionRepository.getAllCollections as jest.Mock)
+            .mockResolvedValueOnce(collections);
+
+        const result =
+            await collectionService.getAllCollectionsService();
+
+        expect(collectionRepository.getAllCollections)
+            .toHaveBeenCalled();
+
+        expect(result)
+            .toEqual(collections);
+    });
 });
