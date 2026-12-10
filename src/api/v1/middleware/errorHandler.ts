@@ -12,8 +12,7 @@ const errorHandler = (
 ): void => {
     if (!err) {
         res.status(
-            HTTP_STATUS.INTERNAL_SERVER_ERROR,
-        ).json(
+            HTTP_STATUS.INTERNAL_SERVER_ERROR).json(
             errorResponse(
                 "An unexpected error occurred",
                 "UNKNOWN_ERROR",
@@ -36,9 +35,7 @@ const errorHandler = (
         return;
     }
 
-    res.status(
-        HTTP_STATUS.INTERNAL_SERVER_ERROR,
-    ).json(
+    res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json(
         errorResponse(
             "An unexpected error occurred",
             "UNKNOWN_ERROR",
