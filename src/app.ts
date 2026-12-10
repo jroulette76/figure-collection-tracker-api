@@ -2,6 +2,8 @@ import express, { Request, Response } from "express";
 import figureRoutes from "./api/v1/routes/figureRoutes";
 import categoryRoutes from "./api/v1/routes/categoryRoutes";
 import collectionRoutes from "./api/v1/routes/collectionRoutes";
+import errorHandler from "./api/v1/middleware/errorHandler";
+
 
 const app = express();
 
@@ -21,5 +23,7 @@ app.get("/api/v1/health", (_req: Request, res: Response) => {
         version: "1.0.0",
     });
 });
+
+app.use(errorHandler);
 
 export default app;

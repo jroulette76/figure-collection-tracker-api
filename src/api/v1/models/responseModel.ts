@@ -5,10 +5,7 @@
  * @param message - Optional success message.
  * @returns Formatted success response.
  */
-export const successResponse = (
-    data: unknown,
-    message?: string,
-) => ({
+export const successResponse = (data: unknown, message?: string) => ({
     success: true,
     data,
     message,
@@ -23,10 +20,7 @@ export const successResponse = (
  * @param code - Error code.
  * @returns Formatted error response.
  */
-export const errorResponse = (
-    message: string,
-    code: string,
-) => ({
+export const errorResponse = (message: string, code: string) => ({
     success: false,
     error: {
         message,
