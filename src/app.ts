@@ -3,9 +3,12 @@ import figureRoutes from "./api/v1/routes/figureRoutes";
 import categoryRoutes from "./api/v1/routes/categoryRoutes";
 import collectionRoutes from "./api/v1/routes/collectionRoutes";
 import errorHandler from "./api/v1/middleware/errorHandler";
+import { consoleLogger } from "./api/v1/middleware/logger";
 
 
 const app = express();
+
+app.use(consoleLogger);
 
 app.use(express.json());
 
