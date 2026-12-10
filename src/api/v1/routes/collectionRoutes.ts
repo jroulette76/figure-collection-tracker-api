@@ -2,10 +2,12 @@ import { Router } from "express";
 import * as collectionController from "../controllers/collectionController";
 import { validateRequest } from "../middleware/validate";
 import { collectionSchemas } from "../validation/collectionSchemas";
+import authenticate from "../middleware/authenticate";
 
 const router = Router();
 
 router.post("/",
+    authenticate,
     validateRequest(collectionSchemas.create),
     collectionController.createCollectionController,
 );
@@ -20,12 +22,14 @@ router.get(
 
 router.put(
     "/:id",
+    authenticate,
     validateRequest(collectionSchemas.update),
     collectionController.updateCollectionController,
 );
 
 router.delete(
     "/:id",
+    authenticate,
     validateRequest(collectionSchemas.delete),
     collectionController.deleteCollectionController,
 );
