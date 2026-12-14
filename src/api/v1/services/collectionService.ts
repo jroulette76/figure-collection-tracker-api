@@ -7,8 +7,8 @@ export const createCollectionService = async (
     return await collectionRepository.createCollection(collection);
 };
 
-export const getAllCollectionsService = async (): Promise<Collection[]> => {
-    return await collectionRepository.getAllCollections();
+export const getAllCollectionsService = async (userId: string): Promise<Collection[]> => {
+    return await collectionRepository.getAllCollections(userId);
 };
 
 export const getCollectionByIdService = async (

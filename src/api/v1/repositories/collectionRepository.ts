@@ -11,8 +11,8 @@ export const createCollection = async (
     return docRef.id;
 };
 
-export const getAllCollections = async (): Promise<Collection[]> => {
-    const snapshot = await db.collection(COLLECTION_NAME).get();
+export const getAllCollections = async (userId: string): Promise<Collection[]> => {
+    const snapshot = await db.collection(COLLECTION_NAME).where("userId", "==", userId).get();
 
     const collections: Collection[] = [];
 

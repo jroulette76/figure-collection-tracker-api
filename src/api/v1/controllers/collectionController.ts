@@ -26,7 +26,8 @@ export const getAllCollectionsController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const collections = await collectionService.getAllCollectionsService();
+        const uid: string = res.locals.uid;
+        const collections = await collectionService.getAllCollectionsService(uid);
 
         res.status(HTTP_STATUS.OK).json(collections);
     } catch (error) {

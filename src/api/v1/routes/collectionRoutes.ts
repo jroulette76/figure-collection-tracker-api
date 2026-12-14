@@ -12,10 +12,13 @@ router.post("/",
     collectionController.createCollectionController,
 );
 
-router.get("/", collectionController.getAllCollectionsController);
+router.get("/",
+    authenticate,
+    collectionController.getAllCollectionsController);
 
 router.get(
     "/:id",
+    authenticate,
     validateRequest(collectionSchemas.getById),
     collectionController.getCollectionByIdController,
 );
