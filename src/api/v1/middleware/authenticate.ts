@@ -43,7 +43,7 @@ const authenticate = async (
 
         const decodedToken: DecodedIdToken = await auth.verifyIdToken(token);
         res.locals.uid = decodedToken.uid;
-        res.locals.role = decodedToken.role
+        res.locals.role = decodedToken.role;
         next();
     } catch (error: unknown) {
         if (error instanceof AuthenticationError) {
