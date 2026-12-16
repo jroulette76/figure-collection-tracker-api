@@ -2,11 +2,14 @@ import { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import { figureSchemas } from "../validation/figureSchemas";
 import * as figureController from "../controllers/figureController";
+import authenticate from "../middleware/authenticate";
+
 
 const router = Router();
 
 router.post(
     "/",
+    authenticate,
     validateRequest(figureSchemas.create),
     figureController.createFigureController,
 );
@@ -21,15 +24,16 @@ router.get(
 
 router.put(
     "/:id",
+    authenticate,
     validateRequest(figureSchemas.update),
     figureController.updateFigureController,
 );
 
 router.delete(
     "/:id",
+    authenticate,
     validateRequest(figureSchemas.delete),
     figureController.deleteFigureController,
 );
-
 
 export default router;

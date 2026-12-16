@@ -52,11 +52,12 @@ describe("Collection Service", () => {
         (collectionRepository.getAllCollections as jest.Mock)
             .mockResolvedValueOnce(collections);
 
+        const userId = "user123"
         const result =
-            await collectionService.getAllCollectionsService();
+            await collectionService.getAllCollectionsService(userId);
 
         expect(collectionRepository.getAllCollections)
-            .toHaveBeenCalled();
+            .toHaveBeenCalledWith(userId);
 
         expect(result)
             .toEqual(collections);

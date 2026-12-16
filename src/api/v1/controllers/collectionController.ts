@@ -2,12 +2,15 @@ import { Request, Response } from "express";
 import * as collectionService from "../services/collectionService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
+
 export const createCollectionController = async (
     req: Request,
     res: Response
 ): Promise<void> => {
     try {
-        const collectionId = await collectionService.createCollectionService(req.body);
+        const collection = {...req.body, userId: res.locals.uid};
+        const collectionId = 
+            await collectionService.createCollectionService(collection);
 
         res.status(HTTP_STATUS.CREATED).json({
             message: "Collection created successfully",
@@ -26,7 +29,8 @@ export const getAllCollectionsController = async (
     res: Response
 ): Promise<void> => {
     try {
-        const collections = await collectionService.getAllCollectionsService();
+        const uid: string = res.locals.uid;
+        const collections = await collectionService.getAllCollectionsService(uid);
 
         res.status(HTTP_STATUS.OK).json(collections);
     } catch (error) {
@@ -51,7 +55,14 @@ export const getCollectionByIdController = async (
             res.status(HTTP_STATUS.NOT_FOUND).json({
                 message: "Collection not found",
             });
+            return;
+        }
 
+        const uid: string = res.locals.uid;
+        if (collection.userId !== uid) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Collection not found",
+            });
             return;
         }
 
@@ -69,6 +80,23 @@ export const updateCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
+        const collection = 
+            await collectionService.getCollectionByIdService(
+                req.params.id as string,
+            );
+        if (!collection) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Collection not found",
+            });
+            return;
+        }
+        const uid: string = res.locals.uid;
+        if (collection.userId !== uid) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Collection not found",
+            });
+            return;
+        }
         const updated =
             await collectionService.updateCollectionService(
                 req.params.id as string,
@@ -96,6 +124,23 @@ export const deleteCollectionController = async (
     res: Response
 ): Promise<void> => {
     try {
+        const collection = 
+            await collectionService.getCollectionByIdService(
+                req.params.id as string,
+            );
+        if (!collection) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Collection not found",
+            });
+            return;
+        }
+        const uid: string = res.locals.uid;
+        if (collection.userId !== uid) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Collection not found",
+            });
+            return;
+        }
         const deleted =
             await collectionService.deleteCollectionService(
                 req.params.id as string,
